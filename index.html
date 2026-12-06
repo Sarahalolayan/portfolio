@@ -212,6 +212,26 @@ section.alt .wrap{position:relative}
 .contact::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;inset-inline-end:-160px;top:-200px;background:radial-gradient(circle,rgba(137,207,240,.35),transparent 65%)}
 .contact .wrap{position:relative}
 .cgrid a{border-radius:18px;background:rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+
+/* workflow */
+.wf{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.wf::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/26px 26px}
+.wf .wrap{position:relative}
+.wf h2{color:#fff}
+.wf .label{color:#89cff0}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative;counter-reset:st}
+.steps::before{content:"";position:absolute;top:38px;inset-inline:10%;height:2px;background:repeating-linear-gradient(90deg,#89cff0 0 10px,transparent 10px 18px);opacity:.6;animation:dash 1.2s linear infinite}
+html[dir="rtl"] .steps::before{animation-direction:reverse}
+@keyframes dash{to{background-position:18px 0}}
+.step{position:relative;text-align:center;padding:0 6px}
+.step .n{width:76px;height:76px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#1f5f9a,#0b3a63);border:1px solid rgba(137,207,240,.45);box-shadow:0 12px 30px -10px rgba(0,0,0,.5),0 0 0 6px var(--navy);position:relative;transition:.3s}
+.step:hover .n{transform:translateY(-6px);background:linear-gradient(145deg,#89cff0,#3d86c6)}
+.step .n svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step .n::after{counter-increment:st;content:counter(st);position:absolute;top:-8px;inset-inline-end:-8px;width:26px;height:26px;border-radius:50%;background:#89cff0;color:var(--navy);font:800 13px Manrope,sans-serif;display:grid;place-items:center}
+.step h4{font-size:18px;margin-bottom:6px}
+.step p{font-size:14px;color:rgba(255,255,255,.7);line-height:1.6}
+@media (max-width:900px){.steps{grid-template-columns:1fr;gap:28px}.steps::before{display:none}
+ .step{display:grid;grid-template-columns:76px 1fr;gap:18px;text-align:start;align-items:center}.step .n{margin:0}}
 </style>
 </head>
 <body>
@@ -305,6 +325,12 @@ section.alt .wrap{position:relative}
   </div>
 </div></section>
 
+<section id="workflow" class="wf"><div class="wrap">
+  <div class="label" data-k="wLabel"></div>
+  <h2 data-k="wTitle"></h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
 <section id="experience" class="alt"><div class="wrap">
   <div class="label" data-k="eLabel"></div>
   <h2 data-k="eTitle"></h2>
@@ -350,6 +376,8 @@ const T = {
   aLabel:"Who I am", aTitle:"IT support backed by systems knowledge.",
   aText:"Holder of a bachelor's degree and an IT diploma, with 3+ years of experience across four organizations. Experienced in working directly with end users, gathering and documenting technical issues, managing system-access and data-handling procedures, tracking tasks and incidents in Jira, and coordinating with technical teams to resolve them on time. ISTQB-certified in software testing, bringing a structured, analytical approach to troubleshooting.",
   aVis:"Troubleshoot. Resolve. Support.",
+  wLabel:"How I work", wTitle:"My support workflow",
+  wf:[["Receive","Log the request and understand the user's issue clearly."],["Diagnose","Ask the right questions and find the root cause."],["Resolve","Fix the issue or escalate it to the right team."],["Document","Record the steps and solution for future reference."],["Follow up","Confirm with the user that everything works."]],
   eLabel:"Career", eTitle:"Work experience",
   edLabel:"Learning", edTitle:"Education & certifications", edSub1:"Education", edSub2:"Certifications",
   sLabel:"Capabilities", sTitle:"Skills",
@@ -385,6 +413,8 @@ const T = {
   aLabel:"من أنا", aTitle:"دعم تقني مبني على فهم الأنظمة.",
   aText:"حاصلة على البكالوريوس ودبلوم تقنية المعلومات، ولدي خبرة تتجاوز ٣ سنوات في أربع جهات مختلفة. لدي خبرة في التعامل المباشر مع المستخدمين، وجمع وتوثيق المشكلات التقنية، وإدارة إجراءات صلاحيات الأنظمة والتعامل مع البيانات، ومتابعة المهام والحوادث عبر Jira، والتنسيق مع الفرق التقنية لحلها في الوقت المحدد. حاصلة على شهادة ISTQB في اختبار البرمجيات، وأتبع منهجية تحليلية منظمة في حل المشكلات.",
   aVis:"تشخيص. حل. دعم.",
+  wLabel:"طريقة عملي", wTitle:"مراحل الدعم التقني",
+  wf:[["استقبال الطلب","تسجيل الطلب وفهم مشكلة المستخدم بوضوح."],["التشخيص","طرح الأسئلة الصحيحة ومعرفة سبب المشكلة."],["الحل","حل المشكلة أو تحويلها للفريق المختص."],["التوثيق","تسجيل الخطوات والحل للرجوع لها لاحقًا."],["المتابعة","التأكد مع المستخدم إن كل شي يشتغل."]],
   eLabel:"المسيرة المهنية", eTitle:"الخبرات العملية",
   edLabel:"التعلّم", edTitle:"التعليم والشهادات", edSub1:"التعليم", edSub2:"الشهادات",
   sLabel:"القدرات", sTitle:"المهارات",
@@ -440,6 +470,7 @@ function render(l){
   document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-k]").forEach(e => e.textContent = d[e.dataset.k]);
   document.getElementById("lang").textContent = d.toggle;
+  document.getElementById("steps").innerHTML = d.wf.map(([h,t],i)=>`<div class="step"><div class="n">${svg(I[["doc","search","zap","pen","users"][i]])}</div><div><h4>${esc(h)}</h4><p>${esc(t)}</p></div></div>`).join("");
   document.getElementById("cards").innerHTML = d.jobs.map(([y,t,o,b],i) =>
     `<article class="card reveal"><div class="head"><span class="ic">${svg(I[jobIcons[i]])}</span><span class="yr">${y}</span><h3>${esc(t)}</h3><div class="org">${esc(o)}</div></div><ul>${b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
   const row = a => a.map(([y,h,p]) => `<div><span class="y">${y}</span><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join("");
@@ -451,7 +482,7 @@ function render(l){
 }
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12}) : null;
 function observe(){
-  document.querySelectorAll("section h2, .split .visual, .card, .edu, .skills, .cgrid").forEach(el => {
+  document.querySelectorAll("section h2, .split .visual, .step, .card, .edu, .skills, .cgrid").forEach(el => {
     if (el.classList.contains("in")) return;
     el.classList.add("reveal");
     io ? io.observe(el) : el.classList.add("in");
